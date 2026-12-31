@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GreenLeaf revenue forecast</title>
+<meta name="claude:search" content="A portfolio project page made to look like a ring-bound field notebook on a green desk. A kraft cover sums up the problem, method and findings, and opening it turns paper pages with a short flip animation. Inside, real R charts are taped in with handwritten notes, plus a spring-sale planner and sticky notes to lift. A time-series revenue forecasting case study for an online plant shop.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Courier+Prime:wght@400;700&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--desk:#17563B;--paper:#FAF7EF;--grid:#DDE6EE;--ink:#2B2B2B;--soft:#555555;--pen:#B5453A;--green:#17563B;--kraft:#C6A273;--card:#FFFFFF;--tape:rgba(240,228,170,.8);--hand:'Caveat',cursive;--type:'Courier Prime',monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--desk);color:var(--ink);font:17px/1.55 'Karla',system-ui,sans-serif;overflow-x:clip}
+a{color:var(--green)}button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pen);outline-offset:3px}
+.hand{font-family:var(--hand);line-height:1.12}.type{font-family:var(--type)}.pen{color:var(--pen)}.inkg{color:var(--green)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.desk{max-width:1260px;margin:0 auto;padding:30px 20px 60px 40px;display:flex;align-items:flex-start;gap:0}
+.nb{flex:1;position:relative;perspective:2400px;margin-right:150px}
+.leaf{position:relative;z-index:1;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;border-radius:3px 6px 6px 3px;box-shadow:0 16px 40px rgba(0,0,0,.38),inset 10px 0 18px -14px rgba(0,0,0,.35);padding:42px 48px 40px 96px;transform-origin:left center;backface-visibility:hidden}
+.leaf[hidden]{display:none}
+.leaf.fly{position:absolute;inset:0 0 auto 0;z-index:5}
+.leaf.out{animation:out .6s ease-in forwards}.leaf.in{animation:in .6s ease-out forwards}
+.leaf.out::after,.leaf.in::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,rgba(0,0,0,.05),rgba(0,0,0,.45));animation:shade .6s forwards;pointer-events:none}
+@keyframes out{from{transform:rotateY(0)}to{transform:rotateY(-90deg)}}
+@keyframes in{from{transform:rotateY(-90deg)}to{transform:rotateY(0)}}
+@keyframes shade{from{opacity:0}to{opacity:1}}
+.leaf.in::after{animation-direction:reverse}
+.rings{position:absolute;left:0;top:18px;bottom:18px;width:60px;display:flex;flex-direction:column;overflow-x:visible;overflow-y:clip;z-index:8;pointer-events:none}
+.rings i{position:relative;flex:none;height:46px}
+.rings i::before{content:"";position:absolute;left:-18px;top:8px;width:62px;height:28px;border-radius:50%;border:5px solid #C9CCCD;border-top-color:#EEF0F0;border-left-color:#A9ADAE;border-bottom-color:transparent;transform:rotate(-6deg);filter:drop-shadow(0 2px 1px rgba(0,0,0,.35))}
+.rings i::after{content:"";position:absolute;left:34px;top:16px;width:15px;height:15px;border-radius:50%;background:#123F2C;box-shadow:inset 0 2px 3px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.6)}
+.tabs{position:absolute;left:100%;top:70px;display:flex;flex-direction:column;gap:10px}
+.tabs a{position:relative;z-index:0;display:flex;align-items:center;min-height:50px;min-width:150px;margin-left:-18px;padding:0 16px 0 34px;font:700 15px var(--type);color:#2B2B2B;text-decoration:none;border-radius:0 8px 8px 0;box-shadow:inset 6px 0 8px -4px rgba(0,0,0,.25)}
+.tabs a[aria-current=page]{z-index:7;opacity:.88;box-shadow:3px 3px 0 rgba(0,0,0,.25)}
+.tabs .lg{white-space:pre}
+@media(max-width:820px){.desk{padding:14px 10px 70px}.nb{margin:52px 0 0}.leaf{padding:28px 18px 30px 56px}.rings{width:44px}.rings i::before{left:-14px;width:46px;height:22px;border-width:4px}.rings i::after{left:22px;width:12px;height:12px}.tabs{left:56px;right:8px;top:auto;bottom:100%;flex-direction:row;gap:6px}.tabs a{min-width:0;min-height:0;height:58px;margin:0 0 -16px;padding:0 12px 16px;border-radius:8px 8px 0 0;box-shadow:inset 0 -6px 8px -4px rgba(0,0,0,.25)}.tabs .lg{display:none}}
+</style>
+<div class="desk">
+<div class="nb" id="nb">
+<div class="rings" aria-hidden="true" id="rings"></div>
+<nav class="tabs" aria-label="Notebook pages">
+<a href="#cover" style="background:#E7D3B3">cover</a>
+<a href="#history" style="background:#A8CDB7">A1<span class="lg"> history</span></a>
+<a href="#models" style="background:#FFFFFF">A2<span class="lg"> models</span></a>
+<a href="#forecast" style="background:#F0E4AA">A3<span class="lg"> forecast</span></a>
+<a href="#traps" style="background:#E9B3A9">traps!</a>
+</nav>
+
+<style>
+.cover{background:var(--kraft);background-image:radial-gradient(rgba(90,60,20,.13) 1px,transparent 1px);background-size:5px 5px;min-height:860px;display:flex;flex-direction:column;gap:26px}
+.band{position:absolute;top:0;bottom:0;right:54px;width:20px;background:#1F2A24;box-shadow:2px 0 4px rgba(0,0,0,.3)}
+.label{background:var(--paper);border:2px solid #2B2B2B;padding:30px 34px;margin-right:60px;box-shadow:3px 4px 0 rgba(0,0,0,.18);display:flex;flex-direction:column;gap:22px;transform:rotate(-.5deg)}
+.label h1{margin:0;font:700 clamp(46px,7vw,74px)/.98 var(--hand);color:var(--green)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 30px}
+.facts h2{margin:0 0 4px;font:700 26px/1.1 var(--hand);color:var(--pen)}
+.facts p,.facts ul{margin:0;font-size:16px;line-height:1.5}
+.facts ul{padding-left:18px}
+.openbk{align-self:flex-start;min-height:56px;padding:0 26px;font:700 18px var(--type);background:var(--green);color:#FFFFFF;border:0;cursor:pointer;box-shadow:4px 4px 0 #2B2B2B}
+.openbk:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 #2B2B2B}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font:14px/1.5 var(--type);color:#2B2B2B;margin-right:60px}
+@media(max-width:820px){.label{margin-right:30px;padding:22px 20px}.facts{grid-template-columns:minmax(0,1fr)}.band{right:12px;width:12px}.meta{margin-right:30px}.cover{min-height:0}}
+</style>
+<section class="leaf cover" id="cover" aria-labelledby="h-cover">
+<div class="band" aria-hidden="true"></div>
+<div class="meta"><span>Revenue forecasting case study &middot; R</span><a href="https://vaibhavtiwar1.github.io/" style="color:#2B2B2B;font-weight:700">&larr; back to portfolio</a></div>
+<div class="label">
+<div>
+<div class="hand pen" style="font-size:25px">GreenLeaf &middot; 2026 revenue forecast</div>
+<h1 id="h-cover">Will the plants sell in 2026?</h1>
+</div>
+<div class="facts">
+<div><h2>The problem</h2><p>GreenLeaf, a French online shop for plants, pots and gardening supplies, needs its 2026 revenue month by month to plan stock, staff and its spring sale.</p></div>
+<div><h2>How I worked</h2><p>Modelled log revenue (the spring peak grows with the business). Trained four models on 2019 to 2024, tested them on 2025, refitted the winner on all 84 months, then checked the results for traps.</p></div>
+<div><h2>What I found</h2><ul><li>&euro;10.24M in 2026, +9.2%, 80% range &plusmn;4%</li><li>April &euro;1.43M: the biggest month ever</li><li>The sale lifts March by 20% but April or May by only 10%</li></ul></div>
+<div><h2>So what</h2><p>Staff and stock for an April peak, consider moving the sale to March, and keep the discount under the break-even (8.5% for an April sale).</p></div>
+</div>
+<button class="openbk" type="button" data-go="history">Open the notebook &rarr;</button>
+</div>
+<div class="meta"><span>Marketing Analytics 201 &middot; emlyon business school</span><span>R &middot; forecast &middot; tseries &middot; ggplot2</span></div>
+</section>
+
+<style>
+.leaf h2.t{margin:0 0 26px;font:700 clamp(34px,5vw,46px)/1.05 var(--hand)}
+.row{display:flex;flex-wrap:wrap;gap:30px;align-items:center;margin-bottom:38px}
+.row.rev{flex-wrap:wrap-reverse}
+.print{position:relative;display:block;flex:0 1 var(--w,60%);margin:0;padding:12px 12px 8px;background:#FFFFFF;border:0;box-shadow:0 5px 16px rgba(0,0,0,.24);transform:rotate(var(--r,0deg));cursor:zoom-in;transition:transform .2s}
+.print:hover{transform:rotate(0deg) scale(1.01)}
+.print img{display:block;width:100%;height:auto}
+.print span{display:block;font:700 13px var(--type);color:#17563B;text-align:left;padding-top:6px}
+.print::before{content:"";position:absolute;top:-12px;left:50%;width:96px;height:24px;margin-left:-48px;background:var(--tape);transform:rotate(-3deg)}
+.note{flex:1 1 220px;font:500 30px/1.12 var(--hand);color:var(--pen)}
+.stamp{font:16px/1.6 var(--type);background:var(--card);border:1.5px dashed var(--ink);padding:14px 18px;max-width:680px;overflow-x:auto}
+.turn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:44px;border-top:2px solid var(--ink);padding-top:18px}
+.turn button{min-height:48px;padding:0 18px;font:700 15px var(--type);background:var(--card);border:2px solid var(--ink);cursor:pointer}
+.turn button.next{background:var(--green);border-color:var(--green);color:#FFFFFF;margin-left:auto}
+@media(max-width:820px){.print{flex-basis:100%}.note{font-size:26px}}
+</style>
+<section class="leaf" id="history" aria-labelledby="h-history" hidden>
+<h2 class="t" id="h-history">1. What does the history say?</h2>
+<div class="row">
+<button class="print" style="--w:62%;--r:-1.2deg" data-cap="Monthly revenue, 2019 to 2025"><img src="figures/A1_fig1_time_plot.png" alt="Monthly revenue 2019 to 2025: steady growth, a spring peak every year, the lockdown boom shaded and spring-sale months marked" loading="lazy"><span>tap to enlarge</span></button>
+<div class="note">&larr; the grey band is the lockdown boom. A one-off: it gets its own dummy so it can't fake the growth rate.</div>
+</div>
+<div class="row rev">
+<div class="note" style="transform:rotate(1.5deg)">the spring peak grows as the shop grows, so the seasonality is multiplicative &rarr; model log(revenue)</div>
+<button class="print" style="--w:56%;--r:1deg" data-cap="Seasonal plot, one line per year"><img src="figures/A1_fig2_seasonal_plot.png" alt="Seasonal plot with one line per year: April and May peak every year and the gap between years widens in spring" loading="lazy"><span>tap to enlarge</span></button>
+</div>
+<div class="row" style="align-items:flex-start">
+<button class="print" style="--w:47%;--r:-.8deg" data-cap="STL decomposition of log revenue"><img src="figures/A1_fig3_stl_decomposition.png" alt="STL decomposition of log revenue into trend, seasonal and remainder" loading="lazy"><span>tap to enlarge</span></button>
+<button class="print" style="--w:47%;--r:1.4deg" data-cap="Autocorrelation of monthly revenue"><img src="figures/A1_fig4_acf.png" alt="Autocorrelation of monthly revenue with peaks at lags 12, 24 and 36" loading="lazy"><span>tap to enlarge</span></button>
+</div>
+<div class="stamp">&gt; adf.test(log(revenue))<br>Dickey-Fuller = -3.64, Lag order = 4, p-value = 0.035<br><span class="hand pen" style="font-size:27px">&rarr; trend-stationary. Model the trend, don't difference it.</span></div>
+<div class="turn"><button type="button" data-go="cover">&larr; cover</button><button class="next" type="button" data-go="models">next page: the models &rarr;</button></div>
+</section>
+
+<style>
+.score{flex:1 1 250px;display:flex;flex-direction:column;gap:6px;font:500 30px/1.15 var(--hand)}
+.score s{text-decoration-color:var(--pen);text-decoration-thickness:3px}
+.score .won{color:var(--green);border:3px solid var(--green);border-radius:50%;padding:4px 16px;align-self:flex-start}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;margin-bottom:34px}
+.pair .print{--w:100%}
+.pair p{margin:8px 0 0;font:500 26px/1.1 var(--hand)}
+@media(max-width:820px){.pair{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="leaf" id="models" aria-labelledby="h-models" hidden>
+<h2 class="t" id="h-models">2. Four models, one year they never saw</h2>
+<div class="row">
+<button class="print" style="--w:62%;--r:-1deg" data-cap="2025 forecasts against actual revenue"><img src="figures/A2_fig5_test_forecasts_2025.png" alt="2025 forecasts of seasonal naive, ETS, regression and ARIMA against actual revenue; regression and ARIMA track the actual line" loading="lazy"><span>tap to enlarge</span></button>
+<div class="score">
+<div>trained 2019 to 2024, scored on 2025 (MAPE):</div>
+<s>seasonal naive 10.2%</s>
+<s>ETS 8.6%</s>
+<s>regression 3.78%</s>
+<div class="won">ARIMA errors 3.90%</div>
+<div class="pen" style="font-size:24px">naive copied 2024's May sale into 2025, when the sale was in March. That's its miss.</div>
+</div>
+</div>
+<div class="pair">
+<div><button class="print" style="--r:-1.3deg" data-cap="Residuals: regression with ARIMA errors"><img src="figures/A2_fig6_residuals_arima.png" alt="Residual diagnostics of the ARIMA model: no significant autocorrelation" loading="lazy"><span>tap to enlarge</span></button><p class="inkg">ARIMA: plain noise left over (p = 0.949)</p></div>
+<div><button class="print" style="--r:1.1deg" data-cap="Residuals: regression (tslm)"><img src="figures/A2_fig7_residuals_regression.png" alt="Residual diagnostics of the regression: a large spike at lag 1" loading="lazy"><span>tap to enlarge</span></button><p class="pen">regression: errors come in streaks (p = 0.028)</p></div>
+</div>
+<div class="stamp">&gt; dm.test(e_reg, e_arima, h = 1, power = 2)<br>DM = 0.0086, p-value = 0.993<br><span class="hand" style="font-size:28px">a tie on accuracy, so the residuals decide: <span class="inkg" style="text-decoration:underline">ARIMA errors win.</span></span></div>
+<div class="turn"><button type="button" data-go="history">&larr; history</button><button class="next" type="button" data-go="forecast">next page: 2026 &rarr;</button></div>
+</section>
+
+<style>
+.sticky{flex:1 1 250px;background:#A8CDB7;color:#17563B;padding:22px;transform:rotate(2deg);box-shadow:3px 5px 12px rgba(0,0,0,.22);font:500 30px/1.15 var(--hand)}
+.plan{background:var(--card);border:2px solid var(--ink);padding:22px 24px;max-width:780px;display:flex;flex-direction:column;gap:16px}
+.plan .q{font:700 16px var(--type)}
+.opt{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.opt .lab{font:15px var(--type);width:110px}
+.opt button{min-height:44px;padding:0 14px;font:700 15px var(--type);border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+.opt button[aria-pressed=true]{background:var(--green);color:#FFFFFF;border-color:var(--green)}
+.opt input{flex:1 1 200px;height:44px;accent-color:var(--pen)}
+.bars{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center;font:14px var(--type)}
+.bar{height:22px;border-radius:2px 8px 6px 2px;transition:width .25s}
+.verdict{font:500 32px/1.15 var(--hand)}
+</style>
+<section class="leaf" id="forecast" aria-labelledby="h-forecast" hidden>
+<h2 class="t" id="h-forecast">3. So, 2026?</h2>
+<div class="row">
+<button class="print" style="--w:62%;--r:.8deg" data-cap="2026 revenue forecast"><img src="figures/A3_fig8_forecast_2026.png" alt="2026 revenue forecast with 80 and 95 percent prediction intervals; April rises above the best month so far" loading="lazy"><span>tap to enlarge</span></button>
+<div class="sticky">&euro;10.24M for the year<br>(+9.2%, 80% range 9.86 to 10.67)<br><br>April &euro;1.43M = the biggest month ever. Book the staff early!</div>
+</div>
+<div class="plan">
+<div class="q">Try it: when should the spring sale run, and how deep?</div>
+<div class="opt" id="months"><span class="lab">sale month</span></div>
+<div class="opt"><label class="lab" for="disc">discount <span id="discv">15%</span></label><input id="disc" type="range" min="0" max="25" step="1" value="15"></div>
+<div class="bars">
+<span>extra revenue</span><div class="bar" id="b-extra" style="background:var(--green)"></div>
+<span>given away</span><div class="bar" id="b-given" style="background:var(--pen)"></div>
+</div>
+<div class="verdict" id="verdict"></div>
+<div class="type" style="font-size:13px;color:var(--soft)">From my model with a separate sale effect for March and for April/May. Assumes the discount applies to every sale in that month; costs and margins ignored.</div>
+</div>
+<div class="turn"><button type="button" data-go="models">&larr; the models</button><button class="next" type="button" data-go="traps">next page: the traps &rarr;</button></div>
+</section>
+
+<style>
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.post{min-height:290px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;color:#2B2B2B;box-shadow:3px 6px 14px rgba(0,0,0,.22)}
+.post p{margin:0;font:500 30px/1.15 var(--hand)}
+.post button{align-self:flex-start;min-height:44px;padding:0 14px;font:700 14px var(--type);background:#FFFFFF;border:2px solid #2B2B2B;color:#2B2B2B;cursor:pointer}
+.post.open{background:#FFFFFF!important}
+.foot{margin-top:40px;font:14px/1.6 var(--type);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="leaf" id="traps" aria-labelledby="h-traps" hidden>
+<h2 class="t" id="h-traps">4. Things the numbers didn't tell me</h2>
+<p style="margin:-10px 0 26px">Each note says what the model reported. Lift it to see what was underneath.</p>
+<div class="notes" id="notes"></div>
+<div class="foot"><span style="max-width:620px">Marketing Analytics 201, emlyon business school.</span><a href="https://github.com/vaibhavtiwar1/GreenLeaf-Revenue-Forecasting/blob/main/GreenLeaf_PartA_forecasting.R" style="font-weight:700">read the R script &rarr;</a></div>
+<div class="turn"><button type="button" data-go="forecast">&larr; 2026</button><button class="next" type="button" data-go="cover">close the notebook</button></div>
+</section>
+</div>
+
+
+</div>
+
+<style>
+.box{position:fixed;inset:0;background:rgba(10,24,17,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;z-index:30}
+.box[hidden]{display:none}
+.box img{max-width:min(1400px,100%);max-height:82vh;background:#FFFFFF;padding:10px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.box div{display:flex;gap:16px;align-items:center;color:#FFFFFF;font:600 16px var(--type);flex-wrap:wrap;justify-content:center}
+.box button{min-height:44px;padding:0 18px;font:700 15px var(--type);background:#FFFFFF;color:#17563B;border:0;cursor:pointer}
+</style>
+<div class="box" id="box" hidden role="dialog" aria-modal="true" aria-label="Enlarged chart">
+<img id="box-img" alt="">
+<div><span id="box-cap"></span><button id="box-close" type="button">close</button></div>
+</div>
+
+<script>
+{
+const order=['cover','history','models','forecast','traps'];
+const nb=document.getElementById('nb'),tabs=[...document.querySelectorAll('.tabs a')];
+document.getElementById('rings').innerHTML='<i></i>'.repeat(60);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let cur=null,busy=false;
+
+function mark(id){tabs.forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+function go(id,fromUser){
+  if(!order.includes(id))id='cover';
+  if(id===cur||busy)return;
+  const next=document.getElementById(id),prev=cur&&document.getElementById(cur);
+  mark(id);
+  if(!prev||reduce.matches){order.forEach(o=>document.getElementById(o).hidden=o!==id);cur=id;return}
+  const forward=order.indexOf(id)>order.indexOf(cur);
+  busy=true;
+  const fly=forward?prev:next;setTimeout(()=>{if(busy){fly.dispatchEvent(new AnimationEvent("animationend"))}},1000);
+  const y=nb.getBoundingClientRect().top+scrollY-70;if(scrollY>y)scrollTo({top:Math.max(0,y),behavior:'smooth'});
+  if(forward){
+    next.hidden=false;prev.classList.add('fly','out');
+    prev.addEventListener('animationend',function done(e){if(e.target!==prev)return;prev.removeEventListener('animationend',done);prev.classList.remove('fly','out');prev.hidden=true;busy=false},{});
+  }else{
+    next.hidden=false;next.classList.add('fly','in');
+    next.addEventListener('animationend',function done(e){if(e.target!==next)return;next.removeEventListener('animationend',done);next.classList.remove('fly','in');prev.hidden=true;busy=false},{});
+  }
+  cur=id;
+}
+function fromHash(user){go(location.hash.slice(1)||'cover',user)}
+addEventListener('hashchange',()=>fromHash(true));
+fromHash(false);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){location.hash=b.dataset.go}});
+addEventListener('keydown',e=>{
+  if(!document.getElementById('box').hidden||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+  const i=order.indexOf(cur);
+  if(e.key==='ArrowRight'&&i<order.length-1)location.hash=order[i+1];
+  if(e.key==='ArrowLeft'&&i>0)location.hash=order[i-1];
+});
+
+const box=document.getElementById('box'),bi=document.getElementById('box-img'),bc=document.getElementById('box-cap');
+let last=null;
+document.querySelectorAll('.print').forEach(p=>p.addEventListener('click',()=>{
+  const img=p.querySelector('img');last=p;bi.src=img.src;bi.alt=img.alt;bc.textContent=p.dataset.cap||'';box.hidden=false;document.getElementById('box-close').focus();
+}));
+function close(){box.hidden=true;if(last)last.focus()}
+document.getElementById('box-close').addEventListener('click',close);
+box.addEventListener('click',e=>{if(e.target===box)close()});
+box.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+const sale={3:{name:'March',R:1079.3,E:179.6,T:10290.5},4:{name:'April',R:1395.9,E:129.1,T:10240},5:{name:'May',R:1345.9,E:124.4,T:10235.3}};
+let m=4;
+const mEl=document.getElementById('months'),disc=document.getElementById('disc');
+mEl.insertAdjacentHTML('beforeend',[3,4,5].map(k=>`<button type="button" data-m="${k}" aria-pressed="${k===m}">${sale[k].name}</button>`).join(''));
+const fmt=x=>Math.round(x).toLocaleString('en-GB');
+function plan(){
+  const s=sale[m],d=disc.value/100,given=s.R*d/(1-d),pays=given<s.E,be=100*s.E/(s.R+s.E),max=Math.max(s.E,given,1);
+  document.getElementById('discv').textContent=disc.value+'%';
+  mEl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===m));
+  document.getElementById('b-extra').style.width=(s.E/max*100)+'%';
+  document.getElementById('b-given').style.width=(given/max*100)+'%';
+  const v=document.getElementById('verdict');
+  v.style.color=pays?'var(--green)':'var(--pen)';
+  v.textContent=`${s.name} sale at ${disc.value}% off: ${pays?'worth it':'not worth it'}. It earns about €${fmt(s.E)}k extra and gives away about €${fmt(given)}k. Break-even at ${be.toFixed(1)}%. Year: €${(s.T/1000).toFixed(2)}M.`;
+}
+mEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b){m=+b.dataset.m;plan()}});
+disc.addEventListener('input',plan);
+plan();
+
+const notes=[
+  ['The sale adds +12.5%.','Only on average. Split by month, a March sale adds about 20% and an April or May sale about 10%: people buy plants then anyway.','#F0E4AA','-2deg'],
+  ['An April sale brings in €129k more.','Revenue, not profit. The discount is paid on every sale that month: deeper than 8.5% on average and it gives away more than it brings in.','#A8CDB7','1.5deg'],
+  ['March 2026 is down 5.7% on 2025.','Not a slump. The sale moves from March to April. Take it out of both years and March grows 7.4%.','#E9B3A9','-1deg']
+];
+const nEl=document.getElementById('notes');
+nEl.innerHTML=notes.map(([f,b,c,r],i)=>`<div class="post" style="background:${c};transform:rotate(${r})"><p>${f}</p><button type="button" data-i="${i}" aria-expanded="false">lift the note</button></div>`).join('');
+nEl.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const i=+b.dataset.i,post=b.parentElement,open=b.getAttribute('aria-expanded')!=='true';
+  post.classList.toggle('open',open);post.querySelector('p').textContent=open?notes[i][1]:notes[i][0];
+  b.textContent=open?'put it back':'lift the note';b.setAttribute('aria-expanded',open);
+});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
